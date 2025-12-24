@@ -1,0 +1,65 @@
+-----------------------------------------------------------------------
+
+Repository (all are non static methods)
+-> CustomerRepository
+	- Customer save(Customer customer)
+	- Customer findByEmail(String email)
+	- Customer findByCustomerID(Integer customerID)
+	- List<Customer> findAll()
+
+-> PolicyRepository (all have default values when creating attributes, and having all getters)
+	- policyType
+	- policyTitle
+	- sumAssured
+	- premium
+	- term
+	
+-----------------------------------------------------------------------
+
+Model (should have private attributes, non-parameterized & parameterized constructor, getters, setters, toString)
+
+-> Customer
+	- Integer customerID
+	- String customerName
+	- String email
+	- String password
+	- String address
+	- String phone
+	- String nomineeName
+	- String relationship
+
+-----------------------------------------------------------------------
+
+Util (all methods should be in static)
+
+-> UserInput (has the scanner object, having all validations and handled exceptions like input type, incorrect format, etc) 
+	- Integer getCustomerID() - autogenerate random 7 digit
+	- Integer getInteger(String message)
+	- String takeString(String message)
+	- String takePassword()
+	- String takePhoneNumber()
+
+-----------------------------------------------------------------------
+
+Service (all the methods should be static)
+-> CustomerService
+	- Customer addCustomer(Customer customer)
+	- Customer getCustomerByEmail(String email)
+	- Customer getCustomerByCustomerID(Integer customerID)
+	- List<Customer> getCustomerByDomain(String domain)
+
+-> PolicyService
+	- String getPolicyType()
+	- String getPolicyTitle()
+	- String getSumAssured()
+	- String getPremium()
+	- String getTerm()
+
+-------------------------------------------------------------------------
+
+Controller (Optional, will do during merging)
+-> CustomerController
+	- If u're working on customer, rename your Main.java file to CustomerController.java
+
+-> PolicyController
+	- If u're working on Policy, rename your Main.java file to PolicyController.java
